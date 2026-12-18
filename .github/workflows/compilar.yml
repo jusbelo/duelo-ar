@@ -1,0 +1,31 @@
+name: Compilar
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compilar:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probar las reglas del disparo
+        run: swift test --package-path DueloCore
+      - name: Crear el proyecto de Xcode
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Compilar para iPhone (sin firma)
+        run: |
+          set -o pipefail
+          xcodebuild -project DueloAR.xcodeproj -scheme DueloAR -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO build | tee compilacion.log
+      - name: Guardar el registro
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: registro
+          path: compilacion.log
+          if-no-files-found: ignore
