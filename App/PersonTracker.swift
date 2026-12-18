@@ -113,7 +113,7 @@ final class PersonTracker: NSObject, ARSessionDelegate {
 
         let bodies: [Body] = (pose.results ?? []).compactMap { person in
             guard let points = try? person.recognizedPoints(.all) else { return nil }
-            var joints: [Joint: CGPoint] = [:]
+            var joints: [DueloCore.Joint: CGPoint] = [:]
             for (joint, name) in names {
                 guard let p = points[name], p.confidence >= minConfidence else { continue }
                 joints[joint] = CGPoint(x: p.location.x * size.width, y: (1 - p.location.y) * size.height)
@@ -128,7 +128,7 @@ final class PersonTracker: NSObject, ARSessionDelegate {
         return Detection(bodies: bodies, faces: faces, imageSize: size, time: time)
     }
 
-    private static let names: [Joint: VNHumanBodyPoseObservation.JointName] = [
+    private static let names: [DueloCore.Joint: VNHumanBodyPoseObservation.JointName] = [
         .nose: .nose, .leftEye: .leftEye, .rightEye: .rightEye, .leftEar: .leftEar, .rightEar: .rightEar,
         .neck: .neck, .leftShoulder: .leftShoulder, .rightShoulder: .rightShoulder,
         .leftElbow: .leftElbow, .rightElbow: .rightElbow, .leftWrist: .leftWrist, .rightWrist: .rightWrist,
