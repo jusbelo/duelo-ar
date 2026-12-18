@@ -20,8 +20,18 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild -project DueloAR.xcodeproj -scheme DueloAR -configuration Release \
-            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO build | tee compilacion.log
+      - name: Empaquetar el .ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/DueloAR.app Payload/
+          zip -qry DueloAR.ipa Payload
+      - name: Guardar el juego
+        uses: actions/upload-artifact@v4
+        with:
+          name: DueloAR-ipa
+          path: DueloAR.ipa
       - name: Guardar el registro
         if: always()
         uses: actions/upload-artifact@v4
