@@ -1,4 +1,5 @@
 import Foundation
+import CoreGraphics
 
 // Reglas del disparo. Sin cámara ni pantalla, para poder probarlas solas.
 // Coordenadas: píxeles de la imagen en vertical, con el origen arriba a la izquierda.
