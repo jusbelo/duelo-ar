@@ -1,4 +1,5 @@
 import XCTest
+import CoreGraphics
 @testable import DueloCore
 
 final class HitEngineTests: XCTestCase {
